@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRAKCIA s.r.o. - Profesionálny Autoservis Prešov</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+--primary: #1e3a8a;
+--secondary: #3b82f6;
+--accent: #f59e0b;
+--light: #f8fafc;
+--dark: #1e293b;
+--gray: #64748b;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Roboto', sans-serif; line-height: 1.6; color: var(--dark); background: linear-gradient(135deg, var(--light) 0%, #e2e8f0 100%); }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+header { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; padding: 1rem 0; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+nav { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.8rem; font-weight: 700; }
+.nav-links { display: flex; list-style: none; gap: 2rem; }
+.nav-links a { color: white; text-decoration: none; transition: color 0.3s; }
+.nav-links a:hover { color: var(--accent); }
+.cta-btn { background: var(--accent); padding: 0.8rem 1.5rem; border-radius: 50px; text-decoration: none; color: white; font-weight: 500; transition: all 0.3s; box-shadow: 0 4px 15px rgba(245,158,11,0.3); }
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245,158,11,0.4); }
+
+/* Hero */
+.hero { background: linear-gradient(rgba(30,58,138,0.9), rgba(59,130,246,0.9)), url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI4MDAiIHZpZXdCb3g9IjAgMCAxMjAwIDgwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9IiNGRkZGRkYiLz48L3N2Zz4='); background-size: cover; padding: 120px 0 80px; text-align: center; color: white; }
+.hero h1 { font-size: 3.5rem; margin-bottom: 1rem; font-weight: 700; }
+.hero p { font-size: 1.3rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+/* Section */
+section { padding: 80px 0; }
+.section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: var(--primary); position: relative; }
+.section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: var(--accent); }
+
+/* Contact */
+#contact { background: white; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.contact-info h3 { color: var(--primary); margin-bottom: 1rem; font-size: 1.5rem; }
+.contact-item { display: flex; align-items: center; margin-bottom: 1rem; }
+.contact-item i { font-size: 1.5rem; color: var(--secondary); margin-right: 1rem; width: 40px; }
+.map-placeholder { height: 300px; background: var(--light); border-radius: 15px; display: flex; align-items: center; justify-content: center; border: 3px dashed var(--gray); }
+
+/* Reviews */
+#reviews { background: var(--light); }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; }
+.review-card { background: white; padding: 2rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: all 0.3s; position: relative; overflow: hidden; }
+.review-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+.review-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+.stars { color: var(--accent); font-size: 1.2rem; margin-bottom: 1rem; }
+.review-author { font-weight: 700; color: var(--primary); font-size: 1.1rem; margin-bottom: 0.5rem; }
+
+/* Services */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+.service-card { background: white; padding: 2rem; border-radius: 15px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: all 0.3s; }
+.service-card:hover { transform: translateY(-5px); }
+.service-icon { font-size: 3rem; color: var(--secondary); margin-bottom: 1rem; }
+
+/* Footer CTA */
+.cta-section { background: var(--primary); color: white; text-align: center; padding: 4rem 0; }
+.cta-section h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+
+/* Responsive */
+@media (max-width: 768px) {
+.nav-links { display: none; }
+.hero h1 { font-size: 2.5rem; }
+.contact-grid { grid-template-columns: 1fr; }
+.section-title { font-size: 2rem; }
+}
+
+/* Animations */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeInUp 0.8s ease forwards; }
+</style>
+</head>
+<body>
+<header>
+<nav class="container">
+<div class="logo">TRAKCIA s.r.o.</div>
+<ul class="nav-links">
+<li><a href="#home">Domov</a></li>
+<li><a href="#services">Služby</a></li>
+<li><a href="#reviews">Recenzie</a></li>
+<li><a href="#contact">Kontakt</a></li>
+</ul>
+<a href="#contact" class="cta-btn">Objednať termín</a>
+</nav>
+</header>
+
+<section id="home" class="hero">
+<div class="container">
+<h1 class="fade-in">Váš spoľahlivý autoservis v Prešove</h1>
+<p class="fade-in">Profesionálna oprava a údržba áut s 20+ rokmi skúseností. Rýchlo, kvalitne, cenovo dostupne.</p>
+<a href="#contact" class="cta-btn">Zavolať +421 907 197 590</a>
+</div>
+</section>
+
+<section id="services" class="container">
+<h2 class="section-title">Naše služby</h2>
+<div class="services-grid">
+<div class="service-card">
+<i class="fas fa-wrench service-icon"></i>
+<h3>Mechanické opravy</h3>
+<p>Komplexné opravy podvozka, motorov a prevodoviek.</p>
+</div>
+<div class="service-card">
+<i class="fas fa-car-battery service-icon"></i>
+<h3>Baterie & elektrika</h3>
+<p>Výmena a diagnostika batérií a elektrických systémov.</p>
+</div>
+<div class="service-card">
+<i class="fas fa-snowflake service-icon"></i>
+<h3>Klimatizácia</h3>
+<p>Plnenie, oprava a údržba klimatizačných systémov.</p>
+</div>
+<div class="service-card">
+<i class="fas fa-car service-icon"></i>
+<h3>Pneuservis</h3>
+<p>Výmena pneumatík, vyváženie a geometria.</p>
+</div>
+</div>
+</section>
+
+<section id="reviews" class="reviews">
+<div class="container">
+<h2 class="section-title">Čo hovoria naši klienti</h2>
+<div class="reviews-grid">
+<div class="review-card">
+<div class="stars">★★★★★</div>
+<div class="review-author">Martin Gajdoš</div>
+<p>Bol som tam niekoľko krát a stále veľká spokojnosť. Odporúčam všetkým!</p>
+</div>
+<div class="review-card">
+<div class="stars">★★☆☆☆</div>
+<div class="review-author">Tomáš M.</div>
+<p>Mám veľmi zlú skúsenosť... technik kričal na klienta, auto mali 2 týždne, používali náhradné diely z Poľska.</p>
+</div>
+<div class="review-card">
+<div class="stars">★★★★★</div>
+<div class="review-author">Jozef Straka</div>
+<p>Auto servisovali už niekoľko krát (batéria, klíma, okná, podvozok) - vždy spoľahlivo a bez problémov.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<h2 class="section-title">Kontaktujte nás</h2>
+<div class="contact-grid">
+<div>
+<h3><i class="fas fa-map-marker-alt"></i> Adresa</h3>
+<div class="contact-item">
+<i class="fas fa-map-marker-alt"></i>
+<span>Jilemnického 3575
+080 01 Prešov</span>
+</div>
+<div class="contact-item">
+<i class="fas fa-phone"></i>
+<span>+421 51 452 52 07
++421 907 197 590</span>
+</div>
+<div class="contact-item">
+<i class="fas fa-envelope"></i>
+<span>trakciapresov@gmail.com</span>
+</div>
+<div class="contact-item">
+<i class="fas fa-clock"></i>
+<span>Po-Št: 8:00-16:30
+Pi: 8:00-16:30</span>
+</div>
+<a href="tel:+421907197590" class="cta-btn"><i class="fas fa-phone"></i> Zavolať ihneď</a>
+</div>
+<div class="map-placeholder">
+<i class="fas fa-map" style="font-size: 3rem; color: var(--gray);"></i>
+<p>Náš autoservis na mape</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="cta-section">
+<div class="container">
+<h2>Potrebujete opravu auta?</h2>
+<p>Nečakajte na poruchu - objednajte si termín ešte dnes!</p>
+<a href="tel:+421907197590" class="cta-btn" style="font-size: 1.2rem; padding: 1rem 2rem;"><i class="fas fa-calendar-plus"></i> Objednať termín</a>
+</div>
+</section>
+
+<footer style="background: var(--dark); color: white; text-align: center; padding: 2rem 0;">
+<div class="container">
+<p>&copy; 2026 TRAKCIA s.r.o. Všetky práva vyhradené. | Jilemnického 3575, Prešov 
+</p>
+</div>
+</footer>
+
+<script>
+// Smooth scrolling
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+anchor.addEventListener('click', function (e) {
+e.preventDefault();
+document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+});
+});
+
+// Fade in animation on scroll
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add('fade-in');
+}
+});
+});
+document.querySelectorAll('.fade-in, .service-card, .review-card').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
+
+Toto je vylepšená profesionálna verzia stránky s moderným dizajnom, animáciami a interaktívnymi prvkami.
